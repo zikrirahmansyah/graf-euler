@@ -104,8 +104,8 @@ def analyze(edges, mode="terbuka", start=None, top=8):
 
 
 if __name__ == "__main__":
-    # uji cepat di terminal: python euler_core.py
-    E = [("A","B",66),("B","C",19),("A","E",69),("E","D",22),("D","K",78),("K","J",36),
+    
+    E = [("A","B",66),("B","C",19),("A","L",19),("L","E",51),("L","C",66),("E","D",22),("D","K",78),("K","J",36),
          ("J","I",24),("I","H",184),("H","G",116),("G","F",93),("I","F",130),("B","F",88),
          ("C","J",185),("C","D",85)]
     for m in ("terbuka", "tertutup"):

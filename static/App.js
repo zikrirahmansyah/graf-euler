@@ -13,11 +13,14 @@ const N0 = {
   I: [336, 301],
   J: [222, 301],
   K: [87, 295],
+  L: [24, 82],
 };
 const E0 = [
   ["A", "B", 66],
   ["B", "C", 19],
-  ["A", "E", 69],
+  ["A", "L", 19],
+  ["L", "E", 51],
+  ["L", "C", 66],
   ["E", "D", 22],
   ["D", "K", 78],
   ["K", "J", 36],
@@ -250,12 +253,23 @@ function changed() {
 
 async function hitung() {
   const used = new Set(E.flatMap((e) => [e[0], e[1]]));
-  const r = await fetch("/api/analisis", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ edges: E, mode: $("mode").value, start: $("start").value }),
-  });
-  const d = await r.json();
+  let d;
+  try {
+    const r = await fetch("/api/analisis", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ edges: E, mode: $("mode").value, start: $("start").value }),
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    d = await r.json();
+  } catch (err) {
+    // server mati / alamat salah: kosongkan hasil lama dan tetap gambar ulang graf
+    route = [];
+    $("alt").innerHTML = "";
+    $("hasil").textContent = `Gagal menghubungi server Python (${err.message}). Pastikan "python app.py" masih berjalan, lalu buka http://127.0.0.1:5000`;
+    rst();
+    return;
+  }
   route = [];
   $("alt").innerHTML = "";
   if (d.error) {
