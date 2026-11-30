@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kurir Paket - Euler</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Kurir paket di kawasan permukiman</h1>
+        <div class="mut">
+          Perhitungan dilakukan Python (Flask + NetworkX). Simpul bisa digeser dengan menyeretnya.
+        </div>
+        <svg id="g" viewBox="-60 -10 640 350"></svg>
+        <div class="row">
+          <select id="mode">
+            <option value="terbuka">Kurir boleh berhenti (rute terbuka)</option>
+            <option value="tertutup">Kurir kembali ke depot (rute tertutup)</option>
+          </select>
+          <label
+            >Titik awal / depot
+            <select id="start"></select
+          ></label>
+          <button id="hitung">Hitung</button>
+        </div>
+        <div class="row">
+          <button id="play">Putar</button><button id="step">Langkah</button
+          ><button id="reset">Ulang</button><span id="info" class="mut"></span>
+        </div>
+        <div id="hasil" class="box"></div>
+      </section>
+      <section>
+        <div class="box">
+          <b>Ubah graf</b>
+          <div class="row">
+            <button id="addnode">+ Simpul (klik peta)</button>
+            <select id="delnode"></select
+            ><button class="del" id="delnodeb">Hapus simpul</button>
+          </div>
+          <div class="row">
+            <b>+ Ruas:</b
+            ><select id="eu"></select
+            ><select id="ev"></select>
+            <input id="ew" type="number" value="50" min="1" style="width: 70px" /> m
+            <button id="addedge">Tambah</button>
+          </div>
+          <div class="row">
+            <button id="resetgraf" class="del">Kembalikan graf awal</button
+            ><span id="msg" class="mut"></span>
+          </div>
+        </div>
+        <div class="box">
+          <b>Ruas dan jarak (m)</b>
+          <div id="tbw"><table id="tb"></table></div>
+        </div>
+        <div class="box">
+          <b>Alternatif terbaik</b>
+          <table id="alt"></table>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

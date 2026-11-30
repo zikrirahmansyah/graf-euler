@@ -1,0 +1,114 @@
+/* Tampilan halaman. Warna ada di :root (terang) dan blok prefers-color-scheme (gelap). */
+:root {
+  --bg: #fff;
+  --fg: #1c1c1c;
+  --mut: #666;
+  --line: #ddd;
+  --ok: #2a9d3a;
+  --rep: #d62828;
+  --acc: #1b4dff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --fg: #eee;
+    --mut: #9aa;
+    --line: #333;
+    --ok: #4cc35e;
+    --rep: #ff5a5a;
+    --acc: #7f9bff;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+.mut {
+  color: var(--mut);
+}
+svg {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  touch-action: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+button {
+  cursor: pointer;
+  border-color: var(--acc);
+  color: var(--acc);
+}
+button.on {
+  background: var(--acc);
+  color: var(--bg);
+}
+button.del {
+  border-color: var(--rep);
+  color: var(--rep);
+  padding: 1px 8px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 8px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 4px;
+  text-align: left;
+}
+td input {
+  width: 70px;
+  padding: 2px 4px;
+}
+.box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+#tbw {
+  max-height: 300px;
+  overflow: auto;
+}
+select {
+  padding: 4px 6px;
+}
